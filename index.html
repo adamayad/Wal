@@ -17,16 +17,16 @@
 :root{--bg:#050a0a;--panel:#0b1212;--line:rgba(34,227,227,.14);--cy:#22e3e3;--dim:#7c8c8c;--red:#f2555a;--amber:#f0b429}
 html,body{margin:0;background:var(--bg)}
 body{color:#e8f4f4;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:14px;
-font-variant-numeric:tabular-nums;padding:max(14px,env(safe-area-inset-top)) 13px calc(40px + env(safe-area-inset-bottom));
+font-variant-numeric:tabular-nums;padding:max(14px,env(safe-area-inset-top)) 13px calc(46px + env(safe-area-inset-bottom));
 -webkit-text-size-adjust:100%}
-.wrap{max-width:960px;margin:0 auto}
+.wrap{max-width:980px;margin:0 auto}
 .eyebrow{font-family:'Chakra Petch',sans-serif;font-size:10px;letter-spacing:.3em;color:var(--cy);text-transform:uppercase;display:flex;align-items:center;gap:8px}
 .dot{width:6px;height:6px;border-radius:50%;background:var(--cy);box-shadow:0 0 8px var(--cy)}
 h1{font-family:'Chakra Petch',sans-serif;font-size:29px;font-weight:700;margin:5px 0 14px;letter-spacing:-.01em}
 h1 em{font-style:normal;color:var(--cy)}
-.tabs{display:flex;gap:6px;margin-bottom:13px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
 .tabs button{background:transparent;border:1px solid var(--line);color:var(--dim);border-radius:99px;
-padding:9px 16px;font-family:'Chakra Petch',sans-serif;font-size:12px;font-weight:600;cursor:pointer}
+padding:8px 14px;font-family:'Chakra Petch',sans-serif;font-size:12px;font-weight:600;cursor:pointer}
 .tabs button.on{background:var(--cy);color:#04100f;border-color:var(--cy)}
 .ranges{display:flex;gap:6px;margin-bottom:13px;flex-wrap:wrap}
 .ranges button{background:transparent;border:1px solid var(--line);color:var(--dim);border-radius:8px;padding:6px 12px;font-size:11px;cursor:pointer}
@@ -36,20 +36,26 @@ padding:9px 16px;font-family:'Chakra Petch',sans-serif;font-size:12px;font-weigh
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
 .card.hero{grid-column:span 2;border-color:rgba(34,227,227,.4);box-shadow:0 0 32px -18px var(--cy)}
 .cap{font-family:'Chakra Petch',sans-serif;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
-.figure{font-family:'Chakra Petch',sans-serif;font-size:22px;font-weight:700;line-height:1.05}
+.figure{font-family:'Chakra Petch',sans-serif;font-size:21px;font-weight:700;line-height:1.05;word-break:break-word}
 .card.hero .figure{font-size:34px}
 .pos{color:var(--cy)}.neg{color:var(--red)}
 .sub{color:var(--dim);font-size:11px;margin-top:6px;line-height:1.45}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:11px}
 .panelHead{font-family:'Chakra Petch',sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;
-color:var(--dim);margin-bottom:11px;display:flex;justify-content:space-between;gap:10px}
-.panelHead em{font-style:normal;color:#46595a;letter-spacing:.04em;text-transform:none;font-size:11px}
+color:var(--dim);margin-bottom:11px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.panelHead em{font-style:normal;color:#46595a;letter-spacing:.04em;text-transform:none;font-size:11px;text-align:right}
 .tr{display:grid;grid-template-columns:1.5fr .45fr .6fr .85fr .6fr;gap:6px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.045);align-items:center}
 .tr:last-child{border-bottom:none}
 .tr span{font-size:12px}
 .tr.th span{font-family:'Chakra Petch',sans-serif;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#46595a}
 .tr span:not(:first-child){text-align:right;font-family:'Chakra Petch',sans-serif;font-weight:600}
 .tr .k{color:#cfe6e6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rec{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.045);align-items:baseline}
+.rec:last-child{border-bottom:none}
+.rec .rl{color:var(--dim);font-size:12px;flex:1;min-width:0}
+.rec .rl b{display:block;color:#cfe6e6;font-weight:500;font-size:12.5px;margin-top:2px;
+overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rec .rv{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:16px;text-align:right;flex-shrink:0}
 .bet{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:9px}
 .betTop{display:flex;gap:9px;margin-bottom:11px;align-items:center}
 .sel{flex:1;min-width:0;background:transparent;border:none;border-bottom:1px solid transparent;color:#e8f4f4;
@@ -87,6 +93,11 @@ font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:13px;cursor:poin
 .mid{width:100%;height:1px;background:rgba(255,255,255,.12)}
 .filehold{position:relative;display:inline-block;margin-top:12px}
 .filehold input[type=file]{position:absolute;inset:0;opacity:0;width:100%;height:100%}
+.toolbar{display:grid;grid-template-columns:1fr auto auto;gap:7px;margin-bottom:11px}
+.toolbar input,.toolbar select{padding:8px 9px;font-size:13px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:9px}
+.legend span{font-size:11px;color:var(--dim);display:flex;align-items:center;gap:5px}
+.legend i{width:11px;height:3px;border-radius:2px;display:block}
 @media(max-width:640px){
  h1{font-size:25px}
  .grid{grid-template-columns:repeat(2,1fr)}
@@ -94,6 +105,7 @@ font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:13px;cursor:poin
  .fields{grid-template-columns:repeat(2,1fr)}
  .tr{grid-template-columns:1.35fr .4fr .6fr .8fr .55fr}
  .tr span{font-size:11.5px}
+ .toolbar{grid-template-columns:1fr;}
 }
 </style>
 </head>
@@ -110,9 +122,11 @@ var RESULTS = ["win","half win","void","half loss","loss","pending"];
 var ALIAS = {win:"win",won:"win",w:"win","half win":"half win",halfwin:"half win",hw:"half win",
  "half loss":"half loss",halfloss:"half loss",hl:"half loss",loss:"loss",lost:"loss",lose:"loss",l:"loss",
  "void":"void",v:"void",push:"void",cancelled:"void",pending:"pending",open:"pending",unsettled:"pending",p:"pending"};
+var DAYS = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
 
 var S = { bets: [], settings: { sym:"£", unit:10, apiKey:"", model:"claude-sonnet-5" } };
-var U = { tab:"dash", range:"all", draft:null, busy:"", err:"", csv:"", pasteOpen:false, paste:"" };
+var U = { tab:"dash", range:"all", draft:null, busy:"", err:"", csv:"",
+          pasteOpen:false, paste:"", q:"", filter:"all", sort:"date" };
 
 function num(v){ var x = parseFloat(v); return isFinite(x) ? x : 0; }
 function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
@@ -144,24 +158,43 @@ function plOf(b){
   if (b.result === "half loss") return -s/2;
   return 0;
 }
+function returnOf(b){ return b.result === "pending" ? 0 : num(b.stake) + plOf(b); }
+function settled(b){ return b.result !== "pending"; }
 function turnover(b){ return b.result !== "pending" && b.result !== "void"; }
 function isWin(b){ return b.result === "win" || b.result === "half win"; }
+function chrono(list){
+  return list.slice().sort(function(a,b){
+    if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+    return a.id < b.id ? -1 : 1;
+  });
+}
 
 function summarise(list){
   var st = list.filter(turnover);
+  var all = list.filter(settled);
   var w = st.filter(isWin), l = st.filter(function(b){ return !isWin(b); });
   var staked = st.reduce(function(a,b){ return a + num(b.stake); }, 0);
+  var outlay = all.reduce(function(a,b){ return a + num(b.stake); }, 0);
+  var returns = all.reduce(function(a,b){ return a + returnOf(b); }, 0);
   var pl = st.reduce(function(a,b){ return a + plOf(b); }, 0);
   var rated = list.filter(function(b){ return num(b.fair) > 1 && num(b.odds) > 1 && b.result !== "void"; });
+  var wSum = w.reduce(function(a,b){ return a + plOf(b); }, 0);
+  var lSum = l.reduce(function(a,b){ return a + plOf(b); }, 0);
   return {
     count:list.length, settledCount:st.length,
     pending:list.filter(function(b){return b.result==="pending";}).length,
+    pendingRisk:list.filter(function(b){return b.result==="pending";})
+      .reduce(function(a,b){ return a + num(b.stake); }, 0),
     voids:list.filter(function(b){return b.result==="void";}).length,
-    wins:w.length, losses:l.length, staked:staked, pl:pl,
+    wins:w.length, losses:l.length,
+    staked:staked, outlay:outlay, returns:returns, pl:pl,
     roi: staked>0 ? pl/staked*100 : 0,
     winPct: st.length ? w.length/st.length*100 : 0,
     avgStake: st.length ? staked/st.length : 0,
     avgOdds: st.length ? st.reduce(function(a,b){return a+num(b.odds);},0)/st.length : 0,
+    avgWin: w.length ? wSum/w.length : 0,
+    avgLoss: l.length ? lSum/l.length : 0,
+    perBet: st.length ? pl/st.length : 0,
     avgEv: rated.length ? rated.reduce(function(a,b){return a+(num(b.odds)/num(b.fair)-1);},0)/rated.length*100 : null
   };
 }
@@ -178,8 +211,28 @@ function weekKey(iso){
   d.setUTCDate(d.getUTCDate() - day);
   return d.toISOString().slice(0,10);
 }
-function streak(list){
-  var st = list.filter(turnover).sort(function(a,b){ return a.date < b.date ? -1 : 1; });
+function weekdayOf(iso){ return DAYS[(new Date(iso+"T00:00:00Z").getUTCDay() + 6) % 7]; }
+function oddsBand(o){
+  o = num(o);
+  if (o < 2) return "Odds-on (under 2.0)";
+  if (o < 3) return "2.0 – 2.99";
+  if (o < 5) return "3.0 – 4.99";
+  if (o < 10) return "5.0 – 9.99";
+  return "10.0 and up";
+}
+var BAND_ORDER = ["Odds-on (under 2.0)","2.0 – 2.99","3.0 – 4.99","5.0 – 9.99","10.0 and up"];
+function stakeBand(s){
+  var u = S.settings.unit || 1, r = num(s)/u;
+  if (r < 0.5) return "Under 0.5U";
+  if (r < 1) return "0.5 – 1U";
+  if (r < 2) return "1 – 2U";
+  if (r < 5) return "2 – 5U";
+  return "5U and up";
+}
+var STAKE_ORDER = ["Under 0.5U","0.5 – 1U","1 – 2U","2 – 5U","5U and up"];
+
+function streakNow(list){
+  var st = chrono(list.filter(turnover));
   var run = 0, kind = null;
   for (var i = st.length - 1; i >= 0; i--){
     var k = isWin(st[i]) ? "W" : "L";
@@ -188,6 +241,31 @@ function streak(list){
     else break;
   }
   return kind ? run + kind : "—";
+}
+function longestStreaks(list){
+  var st = chrono(list.filter(turnover));
+  var bestW = 0, bestL = 0, run = 0, kind = null;
+  st.forEach(function(b){
+    var k = isWin(b) ? "W" : "L";
+    if (k === kind) run++; else { kind = k; run = 1; }
+    if (k === "W") bestW = Math.max(bestW, run); else bestL = Math.max(bestL, run);
+  });
+  return { win:bestW, loss:bestL };
+}
+function curve(list){
+  var st = chrono(list.filter(turnover)), run = 0, pts = [];
+  st.forEach(function(b){ run += plOf(b); pts.push({ pl:run, bet:b }); });
+  return pts;
+}
+function drawdown(list){
+  var pts = curve(list), peak = 0, maxDd = 0, peakVal = 0, trough = 0;
+  pts.forEach(function(p){
+    if (p.pl > peak) peak = p.pl;
+    var dd = peak - p.pl;
+    if (dd > maxDd){ maxDd = dd; peakVal = peak; trough = p.pl; }
+  });
+  return { max:maxDd, peak:peakVal, trough:trough,
+    current: pts.length ? Math.max.apply(null, pts.map(function(p){return p.pl;}).concat([0])) - pts[pts.length-1].pl : 0 };
 }
 function inRange(iso, r){
   if (r === "all") return true;
@@ -207,52 +285,60 @@ function pretty(iso){
 }
 function tone(v){ return v>0?"pos":v<0?"neg":""; }
 
+/* ============================== charts ============================= */
+function lineChart(series, opts){
+  opts = opts || {};
+  if (!series.length || series.length < 2) return "";
+  var W = 640, H = opts.height || 150, pad = 6;
+  var vals = series.slice();
+  var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+  if (opts.zeroFloor) min = Math.min(min, 0);
+  var span = (max - min) || 1;
+  var d = vals.map(function(p,i){
+    var x = pad + i/(vals.length-1)*(W-pad*2);
+    var y = H - pad - (p-min)/span*(H-pad*2);
+    return (i?"L":"M") + x.toFixed(1) + " " + y.toFixed(1);
+  }).join(" ");
+  var zeroY = H - pad - (0-min)/span*(H-pad*2);
+  var area = "";
+  if (opts.fill){
+    area = '<path d="'+d+' L '+(W-pad)+' '+zeroY.toFixed(1)+' L '+pad+' '+zeroY.toFixed(1)+' Z" fill="'+(opts.fill)+'" stroke="none"/>';
+  }
+  return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" height="'+H+'" preserveAspectRatio="none">'+
+    (zeroY>=0&&zeroY<=H?'<line x1="0" y1="'+zeroY.toFixed(1)+'" x2="'+W+'" y2="'+zeroY.toFixed(1)+'" stroke="#243434" stroke-width="1"/>':'')+
+    area+
+    '<path d="'+d+'" fill="none" stroke="'+(opts.stroke||"#22e3e3")+'" stroke-width="2.2" stroke-linejoin="round"/></svg>';
+}
+
+function barRow(rows, opts){
+  opts = opts || {};
+  if (!rows.length) return "";
+  var max = Math.max.apply(null, rows.map(function(r){ return Math.abs(r.v); }).concat([0.01]));
+  return '<div class="strip">' + rows.map(function(r){
+    var h = Math.max(3, Math.abs(r.v)/max*42), up = r.v >= 0;
+    return '<div class="col" title="'+esc(r.label)+'">'+
+      '<div class="top">'+(up?'<i style="height:'+h+'px;background:var(--cy)"></i>':'')+'</div>'+
+      '<div class="mid"></div>'+
+      '<div class="bot">'+(!up?'<i style="height:'+h+'px;background:var(--red)"></i>':'')+'</div></div>';
+  }).join("") + '</div>';
+}
+
 /* ============================== views ============================== */
 function statCard(label, value, sub, cls){
   return '<div class="card"><div class="cap">'+label+'</div>'+
     '<div class="figure '+(cls||"")+'">'+value+'</div>'+
     (sub?'<div class="sub">'+sub+'</div>':'')+'</div>';
 }
-
-function sparkline(list){
-  var st = list.filter(turnover).sort(function(a,b){ return a.date < b.date ? -1 : 1; });
-  if (st.length < 2) return "";
-  var run = 0, pts = [0];
-  st.forEach(function(b){ run += plOf(b); pts.push(run); });
-  var min = Math.min.apply(null, pts), max = Math.max.apply(null, pts);
-  var span = (max - min) || 1, W = 640, H = 150, pad = 6;
-  var d = pts.map(function(p,i){
-    var x = pad + i/(pts.length-1)*(W-pad*2);
-    var y = H - pad - (p-min)/span*(H-pad*2);
-    return (i?"L":"M") + x.toFixed(1) + " " + y.toFixed(1);
-  }).join(" ");
-  var zeroY = H - pad - (0-min)/span*(H-pad*2);
-  return '<div class="panel"><div class="panelHead"><span>Cumulative P/L</span>'+
-    '<em>'+money(min)+' low · '+money(max)+' high</em></div>'+
-    '<svg viewBox="0 0 '+W+' '+H+'" width="100%" height="150" preserveAspectRatio="none">'+
-    (zeroY>=0&&zeroY<=H?'<line x1="0" y1="'+zeroY.toFixed(1)+'" x2="'+W+'" y2="'+zeroY.toFixed(1)+'" stroke="#243434" stroke-width="1"/>':'')+
-    '<path d="'+d+'" fill="none" stroke="#22e3e3" stroke-width="2.2" stroke-linejoin="round"/></svg></div>';
+function recRow(label, detail, value, cls){
+  return '<div class="rec"><div class="rl">'+label+(detail?'<b>'+esc(detail)+'</b>':'')+'</div>'+
+    '<div class="rv '+(cls||"")+'">'+value+'</div></div>';
 }
 
-function dayStrip(list){
-  var rows = groupBy(list.filter(turnover), function(b){ return b.date; })
-    .sort(function(a,b){ return a.key < b.key ? -1 : 1; });
-  if (rows.length < 2) return "";
-  var max = Math.max.apply(null, rows.map(function(r){ return Math.abs(r.pl); }).concat([1]));
-  var cols = rows.map(function(r){
-    var h = Math.max(3, Math.abs(r.pl)/max*42), up = r.pl >= 0;
-    return '<div class="col" title="'+pretty(r.key)+' · '+signed(r.pl)+' · '+r.count+' bets">'+
-      '<div class="top">'+(up?'<i style="height:'+h+'px;background:var(--cy)"></i>':'')+'</div>'+
-      '<div class="mid"></div>'+
-      '<div class="bot">'+(!up?'<i style="height:'+h+'px;background:var(--red)"></i>':'')+'</div></div>';
-  }).join("");
-  return '<div class="panel"><div class="panelHead"><span>Day by day</span><em>'+rows.length+' trading days</em></div>'+
-    '<div class="strip">'+cols+'</div></div>';
-}
-
-function breakdown(title, rows, labelFn){
+function breakdown(title, rows, labelFn, order){
   if (!rows.length) return "";
-  rows = rows.slice().sort(function(a,b){ return b.pl - a.pl; });
+  rows = rows.slice();
+  if (order) rows.sort(function(a,b){ return order.indexOf(a.key) - order.indexOf(b.key); });
+  else rows.sort(function(a,b){ return b.pl - a.pl; });
   var body = rows.map(function(r){
     return '<div class="tr"><span class="k">'+esc(labelFn?labelFn(r.key):r.key)+'</span>'+
       '<span>'+r.count+'</span>'+
@@ -287,6 +373,7 @@ function betRow(b, where){
       '<label class="f"><span>Fair odds</span><input type="number" inputmode="decimal" step="0.01" min="0" '+d+' data-k="fair" value="'+esc(b.fair)+'"></label>'+
     '</div>'+
     '<div class="betFoot"><span>Returns <b class="'+tone(pl)+'">'+(b.result==="pending"?"—":signed(pl))+'</b>'+
+      (b.result!=="pending"?' · back '+money(returnOf(b)):'')+
       (fair>1&&odds>1?' · edge <b class="'+tone(odds/fair-1)+'">'+pc((odds/fair-1)*100,1)+'</b>':'')+
       ' · '+(num(b.stake)/(S.settings.unit||1)).toFixed(2)+'U</span>'+
       '<button class="x" data-act="drop" '+d+'>Remove</button></div></div>';
@@ -304,10 +391,11 @@ function render(){
   var s = summarise(visible);
   var html = '<div class="eyebrow"><span class="dot"></span> Bet ledger</div><h1>Your <em>book</em></h1>';
 
-  html += '<div class="tabs">' + [["dash","Dashboard"],["splits","Breakdowns"],["bets","Bets"],["add","Add"],["data","Data"]]
+  html += '<div class="tabs">' + [["dash","Dashboard"],["charts","Charts"],["splits","Breakdowns"],
+      ["records","Records"],["bets","Bets"],["add","Add"],["data","Data"]]
     .map(function(t){ return '<button data-act="tab" data-v="'+t[0]+'" class="'+(U.tab===t[0]?"on":"")+'">'+t[1]+'</button>'; }).join("") + '</div>';
 
-  if (U.tab !== "add" && U.tab !== "data"){
+  if (["dash","charts","splits","records","bets"].indexOf(U.tab) >= 0){
     html += '<div class="ranges">' + [["all","All time"],["30","30 days"],["week","This week"],["month","This month"]]
       .map(function(r){ return '<button data-act="range" data-v="'+r[0]+'" class="'+(U.range===r[0]?"on":"")+'">'+r[1]+'</button>'; }).join("") + '</div>';
   }
@@ -316,25 +404,104 @@ function render(){
   if (U.tab === "dash"){
     if (!S.bets.length){
       html += '<div class="panel"><div class="empty">Nothing logged yet. Go to <b>Add</b> and drop in tonight\'s screenshots.</div></div>';
+    } else if (!visible.length){
+      html += '<div class="panel"><div class="empty">No bets in this window.</div></div>';
     } else {
       html += '<div class="grid">'+
         '<div class="card hero"><div class="cap">Profit / loss</div><div class="figure '+tone(s.pl)+'">'+signed(s.pl)+'</div>'+
-        '<div class="sub">'+(s.pl/(S.settings.unit||1)).toFixed(2)+'U · '+money(s.staked)+' turned over</div></div>'+
+        '<div class="sub">'+(s.pl/(S.settings.unit||1)).toFixed(2)+'U · '+signed(s.perBet)+' per bet</div></div>'+
         '<div class="card hero"><div class="cap">ROI</div><div class="figure '+tone(s.roi)+'">'+pc(s.roi)+'</div>'+
         '<div class="sub">'+(s.settledCount<100
           ? s.settledCount+' settled — thin sample, treat as provisional'
           : 'Return on turnover')+'</div></div></div>';
+
       html += '<div class="grid">'+
-        statCard("Bets", s.count, s.pending?s.pending+" pending":"all settled")+
-        statCard("Win %", s.winPct.toFixed(1)+"%", s.wins+"W · "+s.losses+"L · "+s.voids+"V")+
+        statCard("Total staked", money(s.outlay), "money out of pocket")+
+        statCard("Total returned", money(s.returns), "money back in")+
+        statCard("Turnover", money(s.staked), "voids excluded — the ROI base")+
+        statCard("Bets", s.count, s.wins+"W · "+s.losses+"L · "+s.voids+"V"+(s.pending?" · "+s.pending+"P":""))+'</div>';
+
+      html += '<div class="grid">'+
+        statCard("Win rate", s.winPct.toFixed(1)+"%", s.wins+" of "+s.settledCount+" settled")+
         statCard("Avg stake", money(s.avgStake), (s.avgStake/(S.settings.unit||1)).toFixed(2)+"U")+
-        statCard("Avg odds", s.avgOdds.toFixed(2), "streak "+streak(visible))+'</div>';
+        statCard("Avg odds", s.avgOdds.toFixed(2), "break-even needs "+(s.avgOdds>1?(100/s.avgOdds).toFixed(1):"—")+"%")+
+        statCard("Streak", streakNow(visible), "longest "+longestStreaks(visible).win+"W / "+longestStreaks(visible).loss+"L")+'</div>';
+
+      html += '<div class="grid">'+
+        statCard("Avg winner", signed(s.avgWin), s.wins+" winning bets", "pos")+
+        statCard("Avg loser", signed(s.avgLoss), s.losses+" losing bets", "neg")+
+        statCard("Max drawdown", money(drawdown(visible).max), "worst peak-to-trough dip", "neg")+
+        statCard("Off the high", money(drawdown(visible).current), "distance below your best point")+'</div>';
+
+      if (s.pending){
+        html += '<div class="grid two">'+
+          statCard("Open bets", s.pending, "not yet settled")+
+          statCard("Money at risk", money(s.pendingRisk), "riding on open bets", "amber")+'</div>';
+      }
       if (s.avgEv !== null){
         html += '<div class="grid two">'+
-          statCard("Avg edge per bet", pc(s.avgEv,2), "Taken price vs fair price", tone(s.avgEv))+
-          statCard("Expected P/L", signed(s.avgEv/100*s.staked), "What the edge says you should have made", tone(s.avgEv))+'</div>';
+          statCard("Avg edge per bet", pc(s.avgEv,2), "taken price vs fair price", tone(s.avgEv))+
+          statCard("Expected P/L", signed(s.avgEv/100*s.staked), "what the edge says you should have made", tone(s.avgEv))+'</div>';
       }
-      html += sparkline(visible) + dayStrip(visible);
+
+      var pts = curve(visible);
+      if (pts.length > 1){
+        html += '<div class="panel"><div class="panelHead"><span>Cumulative P/L</span>'+
+          '<em>peak '+money(Math.max.apply(null,pts.map(function(p){return p.pl;})))+'</em></div>'+
+          lineChart(pts.map(function(p){ return p.pl; }), { zeroFloor:true, fill:"rgba(34,227,227,.10)" })+'</div>';
+      }
+    }
+  }
+
+  /* ---- charts ---- */
+  if (U.tab === "charts"){
+    var pts2 = curve(visible);
+    if (pts2.length < 2){
+      html += '<div class="panel"><div class="empty">Charts need at least two settled bets in this window.</div></div>';
+    } else {
+      var vals = pts2.map(function(p){ return p.pl; });
+      html += '<div class="panel"><div class="panelHead"><span>Cumulative P/L</span><em>by bet, in order</em></div>'+
+        lineChart(vals, { zeroFloor:true, fill:"rgba(34,227,227,.10)" })+
+        '<div class="legend"><span><i style="background:var(--cy)"></i> running total</span></div></div>';
+
+      var peak = 0;
+      var dd = vals.map(function(v){ peak = Math.max(peak, v); return -(peak - v); });
+      html += '<div class="panel"><div class="panelHead"><span>Drawdown</span>'+
+        '<em>max '+money(drawdown(visible).max)+'</em></div>'+
+        lineChart(dd, { stroke:"#f2555a", fill:"rgba(242,85,90,.12)" })+
+        '<div class="sub">How far below your running peak you were at each point. Flat at zero means you were making new highs.</div></div>';
+
+      if (vals.length >= 10){
+        var win = Math.min(20, Math.max(5, Math.round(vals.length/4)));
+        var stl = chrono(visible.filter(turnover)), roll = [];
+        for (var i = win-1; i < stl.length; i++){
+          var slice = stl.slice(i-win+1, i+1);
+          var sp = slice.reduce(function(a,b){ return a + plOf(b); }, 0);
+          var ss = slice.reduce(function(a,b){ return a + num(b.stake); }, 0);
+          roll.push(ss ? sp/ss*100 : 0);
+        }
+        html += '<div class="panel"><div class="panelHead"><span>Rolling ROI</span><em>'+win+'-bet window</em></div>'+
+          lineChart(roll, { zeroFloor:true, stroke:"#f0b429" })+
+          '<div class="sub">Smooths out single results so you can see whether form is drifting rather than just bouncing.</div></div>';
+      }
+
+      var dayRows = groupBy(visible.filter(turnover), function(b){ return b.date; })
+        .sort(function(a,b){ return a.key < b.key ? -1 : 1; });
+      if (dayRows.length > 1){
+        html += '<div class="panel"><div class="panelHead"><span>P/L by day</span><em>'+dayRows.length+' trading days</em></div>'+
+          barRow(dayRows.map(function(r){ return { v:r.pl, label:pretty(r.key)+" · "+signed(r.pl) }; }))+'</div>';
+      }
+
+      var wdRows = groupBy(visible.filter(turnover), function(b){ return weekdayOf(b.date); });
+      if (wdRows.length > 1){
+        wdRows.sort(function(a,b){ return DAYS.indexOf(a.key) - DAYS.indexOf(b.key); });
+        html += '<div class="panel"><div class="panelHead"><span>P/L by weekday</span></div>'+
+          '<div class="tr th"><span></span><span>Bets</span><span>Win %</span><span>P/L</span><span>ROI</span></div>'+
+          wdRows.map(function(r){
+            return '<div class="tr"><span class="k">'+r.key+'</span><span>'+r.count+'</span>'+
+              '<span>'+r.winPct.toFixed(0)+'%</span><span class="'+tone(r.pl)+'">'+signed(r.pl)+'</span>'+
+              '<span class="'+tone(r.roi)+'">'+pc(r.roi,0)+'</span></div>'; }).join("")+'</div>';
+      }
     }
   }
 
@@ -342,8 +509,10 @@ function render(){
   if (U.tab === "splits"){
     if (!visible.length) html += '<div class="panel"><div class="empty">No bets in this window.</div></div>';
     else {
+      html += breakdown("By odds band", groupBy(visible, function(b){ return oddsBand(b.odds); }), null, BAND_ORDER);
       html += breakdown("By sport", groupBy(visible, function(b){ return b.sport; }));
       html += breakdown("By bookie", groupBy(visible, function(b){ return b.bookie || "Unknown"; }));
+      html += breakdown("By stake size", groupBy(visible, function(b){ return stakeBand(b.stake); }), null, STAKE_ORDER);
       html += breakdown("By month", groupBy(visible, function(b){ return b.date.slice(0,7); }), function(k){
         return new Date(k+"-01").toLocaleDateString("en-GB",{month:"long",year:"numeric"}); });
       html += breakdown("By week", groupBy(visible, function(b){ return weekKey(b.date); }), function(k){ return "w/c "+pretty(k); });
@@ -351,13 +520,93 @@ function render(){
     }
   }
 
+  /* ---- records ---- */
+  if (U.tab === "records"){
+    var stl2 = visible.filter(turnover);
+    if (!stl2.length){
+      html += '<div class="panel"><div class="empty">Nothing settled in this window yet.</div></div>';
+    } else {
+      var byPl = stl2.slice().sort(function(a,b){ return plOf(b) - plOf(a); });
+      var best = byPl[0], worst = byPl[byPl.length-1];
+      var days = groupBy(stl2, function(b){ return b.date; }).sort(function(a,b){ return b.pl - a.pl; });
+      var months = groupBy(stl2, function(b){ return b.date.slice(0,7); }).sort(function(a,b){ return b.pl - a.pl; });
+      var ls = longestStreaks(visible), dd2 = drawdown(visible);
+      var busiest = groupBy(stl2, function(b){ return b.date; }).sort(function(a,b){ return b.count - a.count; })[0];
+      var longestOdds = stl2.slice().sort(function(a,b){ return num(b.odds) - num(a.odds); })[0];
+      var wonLongest = stl2.filter(isWin).sort(function(a,b){ return num(b.odds) - num(a.odds); })[0];
+
+      html += '<div class="panel"><div class="panelHead"><span>Highs and lows</span></div>'+
+        recRow("Biggest single win", best.selection+" @ "+num(best.odds).toFixed(2), signed(plOf(best)), tone(plOf(best)))+
+        recRow("Biggest single loss", worst.selection+" @ "+num(worst.odds).toFixed(2), signed(plOf(worst)), tone(plOf(worst)))+
+        recRow("Best day", pretty(days[0].key)+" · "+days[0].count+" bets", signed(days[0].pl), tone(days[0].pl))+
+        recRow("Worst day", pretty(days[days.length-1].key)+" · "+days[days.length-1].count+" bets",
+          signed(days[days.length-1].pl), tone(days[days.length-1].pl))+
+        (months.length>1?recRow("Best month",
+          new Date(months[0].key+"-01").toLocaleDateString("en-GB",{month:"long",year:"numeric"}),
+          signed(months[0].pl), tone(months[0].pl)):"")+
+        '</div>';
+
+      html += '<div class="panel"><div class="panelHead"><span>Runs</span></div>'+
+        recRow("Longest winning run", ls.win+" in a row", ls.win, "pos")+
+        recRow("Longest losing run", ls.loss+" in a row", ls.loss, "neg")+
+        recRow("Current run", "", streakNow(visible))+
+        recRow("Max drawdown", "peak "+money(dd2.peak)+" down to "+money(dd2.trough), money(dd2.max), "neg")+
+        '</div>';
+
+      html += '<div class="panel"><div class="panelHead"><span>Odds and volume</span></div>'+
+        recRow("Longest price backed", longestOdds.selection, num(longestOdds.odds).toFixed(2))+
+        (wonLongest?recRow("Longest price landed", wonLongest.selection, num(wonLongest.odds).toFixed(2), "pos"):"")+
+        recRow("Busiest day", pretty(busiest.key), busiest.count+" bets")+
+        recRow("Bets settled", "", stl2.length)+
+        '</div>';
+
+      var top = byPl.slice(0,5), bottom = byPl.slice(-5).reverse();
+      html += '<div class="panel"><div class="panelHead"><span>Top 5 winners</span></div>'+
+        '<div class="tr th"><span></span><span>Odds</span><span>Stake</span><span>P/L</span><span></span></div>'+
+        top.map(function(b){ return '<div class="tr"><span class="k">'+esc(b.selection)+'</span>'+
+          '<span>'+num(b.odds).toFixed(2)+'</span><span>'+money(num(b.stake))+'</span>'+
+          '<span class="'+tone(plOf(b))+'">'+signed(plOf(b))+'</span><span></span></div>'; }).join("")+'</div>';
+      html += '<div class="panel"><div class="panelHead"><span>Top 5 losers</span></div>'+
+        '<div class="tr th"><span></span><span>Odds</span><span>Stake</span><span>P/L</span><span></span></div>'+
+        bottom.map(function(b){ return '<div class="tr"><span class="k">'+esc(b.selection)+'</span>'+
+          '<span>'+num(b.odds).toFixed(2)+'</span><span>'+money(num(b.stake))+'</span>'+
+          '<span class="'+tone(plOf(b))+'">'+signed(plOf(b))+'</span><span></span></div>'; }).join("")+'</div>';
+    }
+  }
+
   /* ---- bets ---- */
   if (U.tab === "bets"){
+    var shown = visible.filter(function(b){
+      if (U.filter === "won" && !isWin(b)) return false;
+      if (U.filter === "lost" && (isWin(b) || b.result === "void" || b.result === "pending")) return false;
+      if (U.filter === "pending" && b.result !== "pending") return false;
+      if (U.filter === "void" && b.result !== "void") return false;
+      if (U.q){
+        var hay = (b.selection+" "+b.bookie+" "+b.sport).toLowerCase();
+        if (hay.indexOf(U.q.toLowerCase()) < 0) return false;
+      }
+      return true;
+    });
+    if (U.sort === "date") shown = shown.slice().sort(function(a,b){ return a.date < b.date ? 1 : -1; });
+    if (U.sort === "pl") shown = shown.slice().sort(function(a,b){ return plOf(b) - plOf(a); });
+    if (U.sort === "plasc") shown = shown.slice().sort(function(a,b){ return plOf(a) - plOf(b); });
+    if (U.sort === "odds") shown = shown.slice().sort(function(a,b){ return num(b.odds) - num(a.odds); });
+    if (U.sort === "stake") shown = shown.slice().sort(function(a,b){ return num(b.stake) - num(a.stake); });
+
+    html += '<div class="toolbar">'+
+      '<input id="q" placeholder="Search selection, bookie, sport" value="'+esc(U.q)+'">'+
+      '<select id="filter">'+[["all","All results"],["won","Winners"],["lost","Losers"],["pending","Open"],["void","Voids"]]
+        .map(function(o){ return '<option value="'+o[0]+'"'+(U.filter===o[0]?' selected':'')+'>'+o[1]+'</option>'; }).join("")+'</select>'+
+      '<select id="sort">'+[["date","Newest first"],["pl","Biggest win"],["plasc","Biggest loss"],["odds","Longest odds"],["stake","Biggest stake"]]
+        .map(function(o){ return '<option value="'+o[0]+'"'+(U.sort===o[0]?' selected':'')+'>'+o[1]+'</option>'; }).join("")+'</select>'+
+      '</div>';
+
+    var ss = summarise(shown);
     html += '<div class="acts"><button class="btn" data-act="newbet">Add a bet</button>'+
-      '<span class="note">'+visible.length+' shown</span></div>';
-    if (!visible.length) html += '<div class="panel"><div class="empty">No bets in this window.</div></div>';
-    else html += visible.slice().sort(function(a,b){ return a.date < b.date ? 1 : -1; })
-      .map(function(b){ return betRow(b,"bets"); }).join("");
+      '<span class="note">'+shown.length+' shown · '+signed(ss.pl)+'</span></div>';
+
+    if (!shown.length) html += '<div class="panel"><div class="empty">Nothing matches that.</div></div>';
+    else html += shown.map(function(b){ return betRow(b,"bets"); }).join("");
   }
 
   /* ---- add ---- */
@@ -366,7 +615,7 @@ function render(){
       var dupes = U.draft.filter(function(b){ return b.dupe; }).length;
       html += '<div class="panel"><div class="panelHead"><span>Check before saving</span>'+
         '<em>'+U.draft.length+' read'+(dupes?' · '+dupes+' look already logged':'')+'</em></div>'+
-        '<div class="empty">Fix anything the reader got wrong, then save. Dates fall back to today when the screenshot doesn\'t show one.</div>'+
+        '<div class="empty">Fix anything that\'s wrong, then save. Dates fall back to today when the source doesn\'t show one.</div>'+
         (U.err?'<div class="err">'+esc(U.err)+'</div>':'')+'</div>';
       if (dupes) html += '<div class="acts"><button class="btn ghost" data-act="stripdupes">Strip the '+dupes+' duplicates</button></div>';
       html += U.draft.map(function(b){ return betRow(b,"draft"); }).join("");
@@ -375,17 +624,17 @@ function render(){
     } else {
       html += '<div class="drop"><div class="big">Drop in tonight\'s screenshots</div>'+
         '<div class="sub" style="max-width:430px;margin:8px auto 0">Bet slips, full settled-bets pages, several at once. '+
-        'One image can hold a whole list. Everything lands in a review list before it touches the ledger.</div>'+
+        'Everything lands in a review list before it touches the ledger.</div>'+
         (S.settings.apiKey
           ? '<div class="filehold"><button class="btn">'+(U.busy||"Choose screenshots")+'</button>'+
             '<input type="file" accept="image/*" multiple id="shots"></div>'
-          : '<div class="sub" style="color:var(--amber);margin-top:12px">Add your API key in the Data tab to switch the reader on.</div>')+
+          : '<div class="sub" style="color:var(--amber);margin-top:12px">Reader is off. It needs a paid Anthropic API key — the paste box below is free and does the same job.</div>')+
         (U.err?'<div class="err">'+esc(U.err)+'</div>':'')+'</div>';
-      html += '<div class="acts"><button class="btn ghost" data-act="newbet">Enter one by hand</button>'+
-        '<button class="btn ghost" data-act="togglepaste">'+(U.pasteOpen?"Close paste box":"Paste rows")+'</button></div>';
+      html += '<div class="acts"><button class="btn" data-act="togglepaste">'+(U.pasteOpen?"Close paste box":"Paste rows")+'</button>'+
+        '<button class="btn ghost" data-act="newbet">Enter one by hand</button></div>';
       if (U.pasteOpen){
         html += '<div class="panel"><div class="panelHead"><span>Paste rows</span><em>same shape as the CSV export</em></div>'+
-          '<textarea id="paste" placeholder="2026-07-20,Man City -1 AH,Football,Bet365,10,2.10,0,win">'+esc(U.paste)+'</textarea>'+
+          '<textarea id="paste" placeholder="2026-07-23,Trap 4 7.06 Monmore R4,Greyhounds,Bet365,3,4.33,0,win">'+esc(U.paste)+'</textarea>'+
           '<div class="sub">Date, selection, sport, bookie, stake, odds, fair odds, result — one bet per line.</div>'+
           '<div class="acts" style="margin-bottom:0"><button class="btn" data-act="readpaste">Read these</button></div></div>';
       }
@@ -394,24 +643,33 @@ function render(){
 
   /* ---- data ---- */
   if (U.tab === "data"){
+    var all = summarise(S.bets);
+    html += '<div class="panel"><div class="panelHead"><span>Whole ledger</span><em>every bet, ignoring the date filter</em></div>'+
+      '<div class="rec"><div class="rl">Bets logged</div><div class="rv">'+S.bets.length+'</div></div>'+
+      '<div class="rec"><div class="rl">Total staked</div><div class="rv">'+money(all.outlay)+'</div></div>'+
+      '<div class="rec"><div class="rl">Total returned</div><div class="rv">'+money(all.returns)+'</div></div>'+
+      '<div class="rec"><div class="rl">Profit / loss</div><div class="rv '+tone(all.pl)+'">'+signed(all.pl)+'</div></div>'+
+      '<div class="rec"><div class="rl">ROI</div><div class="rv '+tone(all.roi)+'">'+pc(all.roi)+'</div></div>'+
+      '</div>';
+
     html += '<div class="panel"><div class="panelHead"><span>Settings</span></div>'+
       '<div class="fields">'+
       '<label class="f"><span>Currency</span><select id="sym">'+["£","$","€"].map(function(x){
         return '<option'+(S.settings.sym===x?' selected':'')+'>'+x+'</option>'; }).join("")+'</select></label>'+
-      '<label class="f"><span>1 unit equals</span><input type="number" min="1" step="1" id="unit" value="'+S.settings.unit+'"></label>'+
-      '</div><div class="sub">Unit size converts your stakes so P/L reads in units alongside cash.</div></div>';
+      '<label class="f"><span>1 unit equals</span><input type="number" min="0.5" step="0.5" id="unit" value="'+S.settings.unit+'"></label>'+
+      '</div><div class="sub">Unit size converts stakes so P/L reads in units alongside cash, and sets the stake-size bands in Breakdowns.</div></div>';
 
     html += '<div class="panel"><div class="panelHead"><span>Screenshot reader</span>'+
       '<em>'+(S.settings.apiKey?"key saved":"off")+'</em></div>'+
       '<label class="f"><span>Anthropic API key</span><input type="password" id="apikey" value="'+esc(S.settings.apiKey)+'" placeholder="sk-ant-..."></label>'+
-      '<div class="sub">Stored only on this phone and sent only to Anthropic. Reading a screenshot costs a fraction of a penny. '+
-      'Leave it empty and everything else still works — you just add bets by hand or by paste.</div></div>';
+      '<div class="sub">Optional and separately billed — it needs a prepaid Anthropic API account, which is not part of a Claude subscription. '+
+      'Everything else in the app works without it.</div></div>';
 
     html += '<div class="panel"><div class="panelHead"><span>Export</span><em>'+S.bets.length+' bets</em></div>'+
       '<div class="acts" style="margin:0 0 10px"><button class="btn" data-act="csv">Build CSV</button>'+
       (U.csv?'<button class="btn ghost" data-act="download">Download file</button>':'')+'</div>'+
       (U.csv?'<textarea id="csvout" readonly>'+esc(U.csv)+'</textarea><div class="sub">Tap to select, or download the file.</div>'
-        :'<div class="empty">Your whole ledger as a spreadsheet. Worth doing monthly so the record lives somewhere you control.</div>')+
+        :'<div class="empty">Your whole ledger as a spreadsheet. It pastes straight back into the paste box, so it is a real backup — worth doing monthly.</div>')+
       '</div>';
 
     html += '<div class="panel"><div class="panelHead"><span>Danger</span></div>'+
@@ -419,8 +677,8 @@ function render(){
   }
 
   html += '<div class="sub" style="margin-top:22px;border-top:1px solid var(--line);padding-top:13px">'+
-    'Voids sit outside turnover, win % and ROI. Half wins and half losses settle at half stake. '+
-    'Fair odds are optional — fill them in and the edge figures appear.</div>';
+    'Voids sit outside turnover, win rate and ROI but still count in total staked and returned. '+
+    'Half wins and half losses settle at half stake. Fair odds are optional — fill them in and the edge figures appear.</div>';
 
   document.getElementById("app").innerHTML = html;
 
@@ -518,7 +776,7 @@ function readFiles(files){
 "date: settled or placed date, \"\" if not shown. sport: one of " + SPORTS.join(", ") + ".\n"+
 "bookie: bookmaker name or \"\". stake: number, no currency symbol.\n"+
 "odds: decimal — convert fractional (5/2 becomes 3.5) and American (+150 becomes 2.5).\n"+
-"result: one of win, half win, loss, half loss, void, pending.\n"+
+"result: one of win, half win, loss, half loss, void, pending. A cashed-out bet returning the stake is void.\n"+
 "Keep selections under 40 characters. Treat an accumulator as one bet at its combined odds.\n"+
 "Ignore balances, free bet offers and anything that is not a placed bet." }
           ]}]
@@ -555,10 +813,11 @@ function readFiles(files){
 }
 
 function buildCsv(){
-  var head = "Date,Selection,Sport,Bookie,Stake,Odds,Fair,Result,P/L";
-  var rows = S.bets.slice().sort(function(a,b){ return a.date < b.date ? -1 : 1; }).map(function(b){
+  var head = "Date,Selection,Sport,Bookie,Stake,Odds,Fair,Result,P/L,Return";
+  var rows = chrono(S.bets).map(function(b){
     return [b.date, '"'+String(b.selection).replace(/"/g,"'")+'"', b.sport, b.bookie,
-      num(b.stake).toFixed(2), num(b.odds).toFixed(2), num(b.fair).toFixed(2), b.result, plOf(b).toFixed(2)].join(",");
+      num(b.stake).toFixed(2), num(b.odds).toFixed(2), num(b.fair).toFixed(2), b.result,
+      plOf(b).toFixed(2), returnOf(b).toFixed(2)].join(",");
   });
   U.csv = [head].concat(rows).join("\n");
 }
@@ -570,7 +829,7 @@ document.addEventListener("click", function(e){
   var a = t.dataset.act;
   if (a === "tab"){ U.tab = t.dataset.v; U.err = ""; }
   else if (a === "range"){ U.range = t.dataset.v; }
-  else if (a === "newbet"){ S.bets.unshift(blank()); U.tab = "bets"; save(); }
+  else if (a === "newbet"){ S.bets.unshift(blank()); U.tab = "bets"; U.q = ""; U.filter = "all"; save(); }
   else if (a === "drop"){
     if (t.dataset.where === "draft") U.draft = U.draft.filter(function(b){ return b.id !== t.dataset.id; });
     else { S.bets = S.bets.filter(function(b){ return b.id !== t.dataset.id; }); save(); }
@@ -603,6 +862,7 @@ document.addEventListener("click", function(e){
 document.addEventListener("input", function(e){
   var el = e.target;
   if (el.id === "paste"){ U.paste = el.value; return; }
+  if (el.id === "q"){ U.q = el.value; render(); return; }
   if (el.id === "unit"){ S.settings.unit = num(el.value) || 1; save(); return; }
   if (el.id === "apikey"){ S.settings.apiKey = el.value.trim(); save(); return; }
   if (!el.dataset || !el.dataset.id) return;
@@ -618,8 +878,9 @@ document.addEventListener("change", function(e){
   var el = e.target;
   if (el.id === "shots"){ readFiles(el.files); return; }
   if (el.id === "sym"){ S.settings.sym = el.value; save(); render(); return; }
-  if (el.dataset && el.dataset.id && (el.tagName === "SELECT" || el.type === "date")) render();
-  else if (el.dataset && el.dataset.id) render();
+  if (el.id === "filter"){ U.filter = el.value; render(); return; }
+  if (el.id === "sort"){ U.sort = el.value; render(); return; }
+  if (el.dataset && el.dataset.id) render();
 });
 
 load();
