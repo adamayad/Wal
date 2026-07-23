@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ledger">
+<meta name="theme-color" content="#050a0a">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<title>Bet Ledger</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#050a0a;--panel:#0b1212;--line:rgba(34,227,227,.14);--cy:#22e3e3;--dim:#7c8c8c;--red:#f2555a;--amber:#f0b429}
+html,body{margin:0;background:var(--bg)}
+body{color:#e8f4f4;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:14px;
+font-variant-numeric:tabular-nums;padding:max(14px,env(safe-area-inset-top)) 13px calc(40px + env(safe-area-inset-bottom));
+-webkit-text-size-adjust:100%}
+.wrap{max-width:960px;margin:0 auto}
+.eyebrow{font-family:'Chakra Petch',sans-serif;font-size:10px;letter-spacing:.3em;color:var(--cy);text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--cy);box-shadow:0 0 8px var(--cy)}
+h1{font-family:'Chakra Petch',sans-serif;font-size:29px;font-weight:700;margin:5px 0 14px;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--cy)}
+.tabs{display:flex;gap:6px;margin-bottom:13px;flex-wrap:wrap}
+.tabs button{background:transparent;border:1px solid var(--line);color:var(--dim);border-radius:99px;
+padding:9px 16px;font-family:'Chakra Petch',sans-serif;font-size:12px;font-weight:600;cursor:pointer}
+.tabs button.on{background:var(--cy);color:#04100f;border-color:var(--cy)}
+.ranges{display:flex;gap:6px;margin-bottom:13px;flex-wrap:wrap}
+.ranges button{background:transparent;border:1px solid var(--line);color:var(--dim);border-radius:8px;padding:6px 12px;font-size:11px;cursor:pointer}
+.ranges button.on{color:var(--cy);border-color:var(--cy)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:11px}
+.grid.two{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+.card.hero{grid-column:span 2;border-color:rgba(34,227,227,.4);box-shadow:0 0 32px -18px var(--cy)}
+.cap{font-family:'Chakra Petch',sans-serif;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
+.figure{font-family:'Chakra Petch',sans-serif;font-size:22px;font-weight:700;line-height:1.05}
+.card.hero .figure{font-size:34px}
+.pos{color:var(--cy)}.neg{color:var(--red)}
+.sub{color:var(--dim);font-size:11px;margin-top:6px;line-height:1.45}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:11px}
+.panelHead{font-family:'Chakra Petch',sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+color:var(--dim);margin-bottom:11px;display:flex;justify-content:space-between;gap:10px}
+.panelHead em{font-style:normal;color:#46595a;letter-spacing:.04em;text-transform:none;font-size:11px}
+.tr{display:grid;grid-template-columns:1.5fr .45fr .6fr .85fr .6fr;gap:6px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.045);align-items:center}
+.tr:last-child{border-bottom:none}
+.tr span{font-size:12px}
+.tr.th span{font-family:'Chakra Petch',sans-serif;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#46595a}
+.tr span:not(:first-child){text-align:right;font-family:'Chakra Petch',sans-serif;font-weight:600}
+.tr .k{color:#cfe6e6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bet{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:9px}
+.betTop{display:flex;gap:9px;margin-bottom:11px;align-items:center}
+.sel{flex:1;min-width:0;background:transparent;border:none;border-bottom:1px solid transparent;color:#e8f4f4;
+font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:15px;padding:4px 0}
+.sel:focus{outline:none;border-bottom-color:var(--cy)}
+.dupe{flex-shrink:0;font-family:'Chakra Petch',sans-serif;font-size:9px;letter-spacing:.1em;text-transform:uppercase;
+color:var(--amber);border:1px solid rgba(240,180,41,.4);border-radius:99px;padding:3px 8px}
+.pill{background:#070d0d;border:1px solid var(--line);color:var(--cy);border-radius:99px;padding:7px 10px;
+font-family:'Chakra Petch',sans-serif;font-size:11px;font-weight:600;text-transform:uppercase}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.f{display:flex;flex-direction:column;gap:4px;min-width:0}
+.f span{font-family:'Chakra Petch',sans-serif;font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+input,select,textarea{background:#070d0d;border:1px solid var(--line);border-radius:8px;color:#e8f4f4;
+padding:9px;font-family:'Chakra Petch',sans-serif;font-size:15px;font-weight:600;width:100%;min-width:0;
+appearance:none;-webkit-appearance:none}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cy)}
+textarea{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;font-weight:400;line-height:1.6;min-height:150px}
+.betFoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-size:11.5px;color:var(--dim);flex-wrap:wrap}
+.x{background:transparent;border:1px solid var(--line);color:var(--dim);border-radius:8px;padding:5px 11px;font-size:11px;cursor:pointer;width:auto}
+.btn{background:var(--cy);color:#04100f;border:none;border-radius:99px;padding:12px 20px;
+font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:13px;cursor:pointer;width:auto}
+.btn.ghost{background:transparent;color:var(--dim);border:1px solid var(--line)}
+.btn[disabled]{opacity:.45}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:13px 0}
+.note{font-size:11px;color:var(--cy)}
+.err{color:var(--red);font-size:12px;margin-top:8px;line-height:1.5}
+.drop{border:1px dashed rgba(34,227,227,.4);border-radius:14px;padding:22px 16px;text-align:center;background:var(--panel)}
+.big{font-family:'Chakra Petch',sans-serif;font-size:17px;font-weight:700}
+.empty{color:var(--dim);font-size:13px;line-height:1.6}
+.strip{display:flex;gap:2px;align-items:center;overflow-x:auto;padding-bottom:4px}
+.col{flex:1 0 7px;min-width:7px;display:flex;flex-direction:column;align-items:center}
+.top,.bot{height:44px;display:flex;align-items:flex-end;width:100%}
+.bot{align-items:flex-start}
+.col i{display:block;width:100%;border-radius:2px}
+.mid{width:100%;height:1px;background:rgba(255,255,255,.12)}
+.filehold{position:relative;display:inline-block;margin-top:12px}
+.filehold input[type=file]{position:absolute;inset:0;opacity:0;width:100%;height:100%}
+@media(max-width:640px){
+ h1{font-size:25px}
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .card.hero{grid-column:span 2}
+ .fields{grid-template-columns:repeat(2,1fr)}
+ .tr{grid-template-columns:1.35fr .4fr .6fr .8fr .55fr}
+ .tr span{font-size:11.5px}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+"use strict";
+/* ============================== model ============================== */
+var KEY = "betledger.v1";
+var SPORTS = ["Football","Horse Racing","Greyhounds","Tennis","Basketball","Darts",
+  "Cricket","Golf","Boxing / MMA","American Football","Other"];
+var RESULTS = ["win","half win","void","half loss","loss","pending"];
+var ALIAS = {win:"win",won:"win",w:"win","half win":"half win",halfwin:"half win",hw:"half win",
+ "half loss":"half loss",halfloss:"half loss",hl:"half loss",loss:"loss",lost:"loss",lose:"loss",l:"loss",
+ "void":"void",v:"void",push:"void",cancelled:"void",pending:"pending",open:"pending",unsettled:"pending",p:"pending"};
+
+var S = { bets: [], settings: { sym:"£", unit:10, apiKey:"", model:"claude-sonnet-5" } };
+var U = { tab:"dash", range:"all", draft:null, busy:"", err:"", csv:"", pasteOpen:false, paste:"" };
+
+function num(v){ var x = parseFloat(v); return isFinite(x) ? x : 0; }
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function today(){ return new Date().toISOString().slice(0,10); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+function load(){
+  try { var raw = localStorage.getItem(KEY); if(!raw) return;
+    var d = JSON.parse(raw);
+    if (Array.isArray(d.bets)) S.bets = d.bets;
+    if (d.settings) for (var k in d.settings) S.settings[k] = d.settings[k];
+  } catch(e){}
+}
+var saveTimer = null;
+function save(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(function(){
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){ U.err = "Storage full or blocked — export a CSV now."; }
+  }, 250);
+}
+
+/* ============================== maths ============================== */
+function plOf(b){
+  var s = num(b.stake), o = num(b.odds);
+  if (b.result === "win") return s*(o-1);
+  if (b.result === "half win") return s*(o-1)/2;
+  if (b.result === "loss") return -s;
+  if (b.result === "half loss") return -s/2;
+  return 0;
+}
+function turnover(b){ return b.result !== "pending" && b.result !== "void"; }
+function isWin(b){ return b.result === "win" || b.result === "half win"; }
+
+function summarise(list){
+  var st = list.filter(turnover);
+  var w = st.filter(isWin), l = st.filter(function(b){ return !isWin(b); });
+  var staked = st.reduce(function(a,b){ return a + num(b.stake); }, 0);
+  var pl = st.reduce(function(a,b){ return a + plOf(b); }, 0);
+  var rated = list.filter(function(b){ return num(b.fair) > 1 && num(b.odds) > 1 && b.result !== "void"; });
+  return {
+    count:list.length, settledCount:st.length,
+    pending:list.filter(function(b){return b.result==="pending";}).length,
+    voids:list.filter(function(b){return b.result==="void";}).length,
+    wins:w.length, losses:l.length, staked:staked, pl:pl,
+    roi: staked>0 ? pl/staked*100 : 0,
+    winPct: st.length ? w.length/st.length*100 : 0,
+    avgStake: st.length ? staked/st.length : 0,
+    avgOdds: st.length ? st.reduce(function(a,b){return a+num(b.odds);},0)/st.length : 0,
+    avgEv: rated.length ? rated.reduce(function(a,b){return a+(num(b.odds)/num(b.fair)-1);},0)/rated.length*100 : null
+  };
+}
+function groupBy(list, fn){
+  var m = {};
+  list.forEach(function(b){ var k = fn(b) || "—"; (m[k] = m[k] || []).push(b); });
+  return Object.keys(m).map(function(k){
+    var r = summarise(m[k]); r.key = k; return r;
+  });
+}
+function weekKey(iso){
+  var d = new Date(iso + "T00:00:00Z");
+  var day = (d.getUTCDay() + 6) % 7;
+  d.setUTCDate(d.getUTCDate() - day);
+  return d.toISOString().slice(0,10);
+}
+function streak(list){
+  var st = list.filter(turnover).sort(function(a,b){ return a.date < b.date ? -1 : 1; });
+  var run = 0, kind = null;
+  for (var i = st.length - 1; i >= 0; i--){
+    var k = isWin(st[i]) ? "W" : "L";
+    if (kind === null){ kind = k; run = 1; }
+    else if (k === kind) run++;
+    else break;
+  }
+  return kind ? run + kind : "—";
+}
+function inRange(iso, r){
+  if (r === "all") return true;
+  var now = new Date();
+  if (r === "30") return (now - new Date(iso+"T00:00:00")) / 86400000 <= 30;
+  if (r === "month") return iso.slice(0,7) === now.toISOString().slice(0,7);
+  if (r === "week") return weekKey(iso) === weekKey(now.toISOString().slice(0,10));
+  return true;
+}
+
+/* ============================ formatting =========================== */
+function money(v){ return (v<0?"−":"") + S.settings.sym + Math.abs(v).toFixed(2); }
+function signed(v){ return (v>0?"+":v<0?"−":"") + S.settings.sym + Math.abs(v).toFixed(2); }
+function pc(v,dp){ dp = dp==null?1:dp; return (v>0?"+":v<0?"−":"") + Math.abs(v).toFixed(dp) + "%"; }
+function pretty(iso){
+  return new Date(iso+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"2-digit"});
+}
+function tone(v){ return v>0?"pos":v<0?"neg":""; }
+
+/* ============================== views ============================== */
+function statCard(label, value, sub, cls){
+  return '<div class="card"><div class="cap">'+label+'</div>'+
+    '<div class="figure '+(cls||"")+'">'+value+'</div>'+
+    (sub?'<div class="sub">'+sub+'</div>':'')+'</div>';
+}
+
+function sparkline(list){
+  var st = list.filter(turnover).sort(function(a,b){ return a.date < b.date ? -1 : 1; });
+  if (st.length < 2) return "";
+  var run = 0, pts = [0];
+  st.forEach(function(b){ run += plOf(b); pts.push(run); });
+  var min = Math.min.apply(null, pts), max = Math.max.apply(null, pts);
+  var span = (max - min) || 1, W = 640, H = 150, pad = 6;
+  var d = pts.map(function(p,i){
+    var x = pad + i/(pts.length-1)*(W-pad*2);
+    var y = H - pad - (p-min)/span*(H-pad*2);
+    return (i?"L":"M") + x.toFixed(1) + " " + y.toFixed(1);
+  }).join(" ");
+  var zeroY = H - pad - (0-min)/span*(H-pad*2);
+  return '<div class="panel"><div class="panelHead"><span>Cumulative P/L</span>'+
+    '<em>'+money(min)+' low · '+money(max)+' high</em></div>'+
+    '<svg viewBox="0 0 '+W+' '+H+'" width="100%" height="150" preserveAspectRatio="none">'+
+    (zeroY>=0&&zeroY<=H?'<line x1="0" y1="'+zeroY.toFixed(1)+'" x2="'+W+'" y2="'+zeroY.toFixed(1)+'" stroke="#243434" stroke-width="1"/>':'')+
+    '<path d="'+d+'" fill="none" stroke="#22e3e3" stroke-width="2.2" stroke-linejoin="round"/></svg></div>';
+}
+
+function dayStrip(list){
+  var rows = groupBy(list.filter(turnover), function(b){ return b.date; })
+    .sort(function(a,b){ return a.key < b.key ? -1 : 1; });
+  if (rows.length < 2) return "";
+  var max = Math.max.apply(null, rows.map(function(r){ return Math.abs(r.pl); }).concat([1]));
+  var cols = rows.map(function(r){
+    var h = Math.max(3, Math.abs(r.pl)/max*42), up = r.pl >= 0;
+    return '<div class="col" title="'+pretty(r.key)+' · '+signed(r.pl)+' · '+r.count+' bets">'+
+      '<div class="top">'+(up?'<i style="height:'+h+'px;background:var(--cy)"></i>':'')+'</div>'+
+      '<div class="mid"></div>'+
+      '<div class="bot">'+(!up?'<i style="height:'+h+'px;background:var(--red)"></i>':'')+'</div></div>';
+  }).join("");
+  return '<div class="panel"><div class="panelHead"><span>Day by day</span><em>'+rows.length+' trading days</em></div>'+
+    '<div class="strip">'+cols+'</div></div>';
+}
+
+function breakdown(title, rows, labelFn){
+  if (!rows.length) return "";
+  rows = rows.slice().sort(function(a,b){ return b.pl - a.pl; });
+  var body = rows.map(function(r){
+    return '<div class="tr"><span class="k">'+esc(labelFn?labelFn(r.key):r.key)+'</span>'+
+      '<span>'+r.count+'</span>'+
+      '<span>'+(r.settledCount?r.winPct.toFixed(0)+"%":"—")+'</span>'+
+      '<span class="'+tone(r.pl)+'">'+signed(r.pl)+'</span>'+
+      '<span class="'+tone(r.roi)+'">'+(r.staked?pc(r.roi,0):"—")+'</span></div>';
+  }).join("");
+  return '<div class="panel"><div class="panelHead"><span>'+title+'</span></div>'+
+    '<div class="tr th"><span></span><span>Bets</span><span>Win %</span><span>P/L</span><span>ROI</span></div>'+
+    body+'</div>';
+}
+
+function betRow(b, where){
+  var pl = plOf(b), fair = num(b.fair), odds = num(b.odds);
+  var opts = RESULTS.map(function(r){
+    return '<option value="'+r+'"'+(b.result===r?' selected':'')+'>'+r+'</option>'; }).join("");
+  var sportOpts = SPORTS.map(function(x){
+    return '<option'+(b.sport===x?' selected':'')+'>'+x+'</option>'; }).join("");
+  var d = 'data-where="'+where+'" data-id="'+b.id+'"';
+  return '<div class="bet">'+
+    '<div class="betTop">'+
+      '<input class="sel" '+d+' data-k="selection" value="'+esc(b.selection)+'" placeholder="Selection">'+
+      (b.dupe?'<span class="dupe">already logged</span>':'')+
+      '<select class="pill" '+d+' data-k="result">'+opts+'</select>'+
+    '</div>'+
+    '<div class="fields">'+
+      '<label class="f"><span>Date</span><input type="date" '+d+' data-k="date" value="'+esc(b.date)+'"></label>'+
+      '<label class="f"><span>Sport</span><select '+d+' data-k="sport">'+sportOpts+'</select></label>'+
+      '<label class="f"><span>Bookie</span><input '+d+' data-k="bookie" value="'+esc(b.bookie)+'" placeholder="—"></label>'+
+      '<label class="f"><span>Stake ('+S.settings.sym+')</span><input type="number" inputmode="decimal" step="0.5" min="0" '+d+' data-k="stake" value="'+esc(b.stake)+'"></label>'+
+      '<label class="f"><span>Odds</span><input type="number" inputmode="decimal" step="0.01" min="1" '+d+' data-k="odds" value="'+esc(b.odds)+'"></label>'+
+      '<label class="f"><span>Fair odds</span><input type="number" inputmode="decimal" step="0.01" min="0" '+d+' data-k="fair" value="'+esc(b.fair)+'"></label>'+
+    '</div>'+
+    '<div class="betFoot"><span>Returns <b class="'+tone(pl)+'">'+(b.result==="pending"?"—":signed(pl))+'</b>'+
+      (fair>1&&odds>1?' · edge <b class="'+tone(odds/fair-1)+'">'+pc((odds/fair-1)*100,1)+'</b>':'')+
+      ' · '+(num(b.stake)/(S.settings.unit||1)).toFixed(2)+'U</span>'+
+      '<button class="x" data-act="drop" '+d+'>Remove</button></div></div>';
+}
+
+/* ============================== render ============================= */
+function render(){
+  var active = document.activeElement, focusKey = null, caret = null;
+  if (active && active.dataset && active.dataset.id){
+    focusKey = active.dataset.where + "|" + active.dataset.id + "|" + active.dataset.k;
+    try { caret = active.selectionStart; } catch(e){}
+  } else if (active && active.id) { focusKey = "#" + active.id; try { caret = active.selectionStart; } catch(e){} }
+
+  var visible = S.bets.filter(function(b){ return inRange(b.date, U.range); });
+  var s = summarise(visible);
+  var html = '<div class="eyebrow"><span class="dot"></span> Bet ledger</div><h1>Your <em>book</em></h1>';
+
+  html += '<div class="tabs">' + [["dash","Dashboard"],["splits","Breakdowns"],["bets","Bets"],["add","Add"],["data","Data"]]
+    .map(function(t){ return '<button data-act="tab" data-v="'+t[0]+'" class="'+(U.tab===t[0]?"on":"")+'">'+t[1]+'</button>'; }).join("") + '</div>';
+
+  if (U.tab !== "add" && U.tab !== "data"){
+    html += '<div class="ranges">' + [["all","All time"],["30","30 days"],["week","This week"],["month","This month"]]
+      .map(function(r){ return '<button data-act="range" data-v="'+r[0]+'" class="'+(U.range===r[0]?"on":"")+'">'+r[1]+'</button>'; }).join("") + '</div>';
+  }
+
+  /* ---- dashboard ---- */
+  if (U.tab === "dash"){
+    if (!S.bets.length){
+      html += '<div class="panel"><div class="empty">Nothing logged yet. Go to <b>Add</b> and drop in tonight\'s screenshots.</div></div>';
+    } else {
+      html += '<div class="grid">'+
+        '<div class="card hero"><div class="cap">Profit / loss</div><div class="figure '+tone(s.pl)+'">'+signed(s.pl)+'</div>'+
+        '<div class="sub">'+(s.pl/(S.settings.unit||1)).toFixed(2)+'U · '+money(s.staked)+' turned over</div></div>'+
+        '<div class="card hero"><div class="cap">ROI</div><div class="figure '+tone(s.roi)+'">'+pc(s.roi)+'</div>'+
+        '<div class="sub">'+(s.settledCount<100
+          ? s.settledCount+' settled — thin sample, treat as provisional'
+          : 'Return on turnover')+'</div></div></div>';
+      html += '<div class="grid">'+
+        statCard("Bets", s.count, s.pending?s.pending+" pending":"all settled")+
+        statCard("Win %", s.winPct.toFixed(1)+"%", s.wins+"W · "+s.losses+"L · "+s.voids+"V")+
+        statCard("Avg stake", money(s.avgStake), (s.avgStake/(S.settings.unit||1)).toFixed(2)+"U")+
+        statCard("Avg odds", s.avgOdds.toFixed(2), "streak "+streak(visible))+'</div>';
+      if (s.avgEv !== null){
+        html += '<div class="grid two">'+
+          statCard("Avg edge per bet", pc(s.avgEv,2), "Taken price vs fair price", tone(s.avgEv))+
+          statCard("Expected P/L", signed(s.avgEv/100*s.staked), "What the edge says you should have made", tone(s.avgEv))+'</div>';
+      }
+      html += sparkline(visible) + dayStrip(visible);
+    }
+  }
+
+  /* ---- breakdowns ---- */
+  if (U.tab === "splits"){
+    if (!visible.length) html += '<div class="panel"><div class="empty">No bets in this window.</div></div>';
+    else {
+      html += breakdown("By sport", groupBy(visible, function(b){ return b.sport; }));
+      html += breakdown("By bookie", groupBy(visible, function(b){ return b.bookie || "Unknown"; }));
+      html += breakdown("By month", groupBy(visible, function(b){ return b.date.slice(0,7); }), function(k){
+        return new Date(k+"-01").toLocaleDateString("en-GB",{month:"long",year:"numeric"}); });
+      html += breakdown("By week", groupBy(visible, function(b){ return weekKey(b.date); }), function(k){ return "w/c "+pretty(k); });
+      html += breakdown("By day", groupBy(visible, function(b){ return b.date; }), pretty);
+    }
+  }
+
+  /* ---- bets ---- */
+  if (U.tab === "bets"){
+    html += '<div class="acts"><button class="btn" data-act="newbet">Add a bet</button>'+
+      '<span class="note">'+visible.length+' shown</span></div>';
+    if (!visible.length) html += '<div class="panel"><div class="empty">No bets in this window.</div></div>';
+    else html += visible.slice().sort(function(a,b){ return a.date < b.date ? 1 : -1; })
+      .map(function(b){ return betRow(b,"bets"); }).join("");
+  }
+
+  /* ---- add ---- */
+  if (U.tab === "add"){
+    if (U.draft && U.draft.length){
+      var dupes = U.draft.filter(function(b){ return b.dupe; }).length;
+      html += '<div class="panel"><div class="panelHead"><span>Check before saving</span>'+
+        '<em>'+U.draft.length+' read'+(dupes?' · '+dupes+' look already logged':'')+'</em></div>'+
+        '<div class="empty">Fix anything the reader got wrong, then save. Dates fall back to today when the screenshot doesn\'t show one.</div>'+
+        (U.err?'<div class="err">'+esc(U.err)+'</div>':'')+'</div>';
+      if (dupes) html += '<div class="acts"><button class="btn ghost" data-act="stripdupes">Strip the '+dupes+' duplicates</button></div>';
+      html += U.draft.map(function(b){ return betRow(b,"draft"); }).join("");
+      html += '<div class="acts"><button class="btn" data-act="savedraft">Save '+U.draft.length+' to ledger</button>'+
+        '<button class="btn ghost" data-act="discard">Discard</button></div>';
+    } else {
+      html += '<div class="drop"><div class="big">Drop in tonight\'s screenshots</div>'+
+        '<div class="sub" style="max-width:430px;margin:8px auto 0">Bet slips, full settled-bets pages, several at once. '+
+        'One image can hold a whole list. Everything lands in a review list before it touches the ledger.</div>'+
+        (S.settings.apiKey
+          ? '<div class="filehold"><button class="btn">'+(U.busy||"Choose screenshots")+'</button>'+
+            '<input type="file" accept="image/*" multiple id="shots"></div>'
+          : '<div class="sub" style="color:var(--amber);margin-top:12px">Add your API key in the Data tab to switch the reader on.</div>')+
+        (U.err?'<div class="err">'+esc(U.err)+'</div>':'')+'</div>';
+      html += '<div class="acts"><button class="btn ghost" data-act="newbet">Enter one by hand</button>'+
+        '<button class="btn ghost" data-act="togglepaste">'+(U.pasteOpen?"Close paste box":"Paste rows")+'</button></div>';
+      if (U.pasteOpen){
+        html += '<div class="panel"><div class="panelHead"><span>Paste rows</span><em>same shape as the CSV export</em></div>'+
+          '<textarea id="paste" placeholder="2026-07-20,Man City -1 AH,Football,Bet365,10,2.10,0,win">'+esc(U.paste)+'</textarea>'+
+          '<div class="sub">Date, selection, sport, bookie, stake, odds, fair odds, result — one bet per line.</div>'+
+          '<div class="acts" style="margin-bottom:0"><button class="btn" data-act="readpaste">Read these</button></div></div>';
+      }
+    }
+  }
+
+  /* ---- data ---- */
+  if (U.tab === "data"){
+    html += '<div class="panel"><div class="panelHead"><span>Settings</span></div>'+
+      '<div class="fields">'+
+      '<label class="f"><span>Currency</span><select id="sym">'+["£","$","€"].map(function(x){
+        return '<option'+(S.settings.sym===x?' selected':'')+'>'+x+'</option>'; }).join("")+'</select></label>'+
+      '<label class="f"><span>1 unit equals</span><input type="number" min="1" step="1" id="unit" value="'+S.settings.unit+'"></label>'+
+      '</div><div class="sub">Unit size converts your stakes so P/L reads in units alongside cash.</div></div>';
+
+    html += '<div class="panel"><div class="panelHead"><span>Screenshot reader</span>'+
+      '<em>'+(S.settings.apiKey?"key saved":"off")+'</em></div>'+
+      '<label class="f"><span>Anthropic API key</span><input type="password" id="apikey" value="'+esc(S.settings.apiKey)+'" placeholder="sk-ant-..."></label>'+
+      '<div class="sub">Stored only on this phone and sent only to Anthropic. Reading a screenshot costs a fraction of a penny. '+
+      'Leave it empty and everything else still works — you just add bets by hand or by paste.</div></div>';
+
+    html += '<div class="panel"><div class="panelHead"><span>Export</span><em>'+S.bets.length+' bets</em></div>'+
+      '<div class="acts" style="margin:0 0 10px"><button class="btn" data-act="csv">Build CSV</button>'+
+      (U.csv?'<button class="btn ghost" data-act="download">Download file</button>':'')+'</div>'+
+      (U.csv?'<textarea id="csvout" readonly>'+esc(U.csv)+'</textarea><div class="sub">Tap to select, or download the file.</div>'
+        :'<div class="empty">Your whole ledger as a spreadsheet. Worth doing monthly so the record lives somewhere you control.</div>')+
+      '</div>';
+
+    html += '<div class="panel"><div class="panelHead"><span>Danger</span></div>'+
+      '<button class="x" data-act="clear">Clear the ledger</button></div>';
+  }
+
+  html += '<div class="sub" style="margin-top:22px;border-top:1px solid var(--line);padding-top:13px">'+
+    'Voids sit outside turnover, win % and ROI. Half wins and half losses settle at half stake. '+
+    'Fair odds are optional — fill them in and the edge figures appear.</div>';
+
+  document.getElementById("app").innerHTML = html;
+
+  if (focusKey){
+    var el = focusKey.charAt(0) === "#" ? document.getElementById(focusKey.slice(1))
+      : document.querySelector('[data-where="'+focusKey.split("|")[0]+'"][data-id="'+focusKey.split("|")[1]+'"][data-k="'+focusKey.split("|")[2]+'"]');
+    if (el){ el.focus(); if (caret != null && el.setSelectionRange) { try { el.setSelectionRange(caret, caret); } catch(e){} } }
+  }
+}
+
+/* ============================= actions ============================= */
+function blank(){
+  return { id:uid(), date:today(), selection:"", sport:"Football", bookie:"",
+    stake:S.settings.unit, odds:2.0, fair:0, result:"pending" };
+}
+function fingerprint(b){
+  return b.date+"|"+String(b.selection).toLowerCase().slice(0,24)+"|"+num(b.stake).toFixed(2)+"|"+num(b.odds).toFixed(2);
+}
+function stage(found, cut){
+  if (!found.length){ U.err = "Nothing readable there. Add the bets by hand instead."; render(); return; }
+  var seen = {};
+  S.bets.forEach(function(b){ seen[fingerprint(b)] = 1; });
+  U.draft = found.map(function(b){
+    var f = fingerprint(b); b.dupe = !!seen[f]; seen[f] = 1; return b;
+  });
+  U.err = (cut && cut.length) ? "One screenshot ran long and was cut short: "+cut.join(", ")+". Shoot the rest and run it through." : "";
+  render();
+}
+
+function splitCsv(line){
+  var out = [], cur = "", q = false;
+  for (var i = 0; i < line.length; i++){
+    var ch = line[i];
+    if (ch === '"') q = !q;
+    else if (ch === "," && !q){ out.push(cur.trim()); cur = ""; }
+    else cur += ch;
+  }
+  out.push(cur.trim());
+  return out;
+}
+function readPaste(){
+  var found = [];
+  U.paste.split(/\r?\n/).forEach(function(line){
+    if (!line.trim() || /^date\s*,/i.test(line.trim())) return;
+    var c = splitCsv(line);
+    if (c.length < 6 || !(num(c[5]) > 1)) return;
+    var fair = num(c[6]) > 1 ? num(c[6]) : 0;
+    var result = "pending";
+    for (var i = 6; i < c.length; i++){
+      var a = ALIAS[c[i].toLowerCase().trim()];
+      if (a){ result = a; break; }
+    }
+    found.push({ id:uid(),
+      date: /^\d{4}-\d{2}-\d{2}$/.test(c[0]) ? c[0] : today(),
+      selection: String(c[1]||"").slice(0,70),
+      sport: SPORTS.indexOf(c[2]) >= 0 ? c[2] : "Other",
+      bookie: String(c[3]||"").slice(0,24),
+      stake: num(c[4]) || S.settings.unit,
+      odds: num(c[5]), fair: fair, result: result });
+  });
+  if (found.length){ U.paste = ""; U.pasteOpen = false; }
+  stage(found, []);
+}
+
+function readFiles(files){
+  if (!files || !files.length) return;
+  var found = [], cut = [], i = 0;
+  U.err = "";
+  function next(){
+    if (i >= files.length){ U.busy = ""; stage(found, cut); return; }
+    var f = files[i];
+    U.busy = "Reading " + (i+1) + " of " + files.length + "…";
+    render();
+    var fr = new FileReader();
+    fr.onerror = function(){ i++; next(); };
+    fr.onload = function(){
+      var b64 = String(fr.result).split(",")[1];
+      fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "x-api-key": S.settings.apiKey,
+          "anthropic-version": "2023-06-01",
+          "anthropic-dangerous-direct-browser-access": "true"
+        },
+        body: JSON.stringify({
+          model: S.settings.model,
+          max_tokens: 4000,
+          messages: [{ role:"user", content: [
+            { type:"image", source:{ type:"base64", media_type: f.type || "image/png", data: b64 } },
+            { type:"text", text:
+"This is a screenshot from a betting account. It may list many bets — read every one, top to bottom.\n"+
+"Reply with ONLY a JSON array of arrays. No prose, no code fences, no keys.\n"+
+'One inner array per bet, in this exact order: ["YYYY-MM-DD","selection","sport","bookie",stake,odds,"result"]\n'+
+"date: settled or placed date, \"\" if not shown. sport: one of " + SPORTS.join(", ") + ".\n"+
+"bookie: bookmaker name or \"\". stake: number, no currency symbol.\n"+
+"odds: decimal — convert fractional (5/2 becomes 3.5) and American (+150 becomes 2.5).\n"+
+"result: one of win, half win, loss, half loss, void, pending.\n"+
+"Keep selections under 40 characters. Treat an accumulator as one bet at its combined odds.\n"+
+"Ignore balances, free bet offers and anything that is not a placed bet." }
+          ]}]
+        })
+      }).then(function(r){ return r.json(); }).then(function(data){
+        if (data.error){ U.err = "API said: " + (data.error.message || "request refused") + ". Check the key in the Data tab."; i++; next(); return; }
+        var txt = (data.content||[]).filter(function(c){ return c.type === "text"; })
+          .map(function(c){ return c.text; }).join("");
+        var rows = txt.replace(/```json|```/g,"").match(/\[[^\[\]]*\]/g) || [];
+        var here = 0;
+        rows.forEach(function(raw){
+          var r; try { r = JSON.parse(raw); } catch(e){ return; }
+          if (!Array.isArray(r) || r.length < 6 || !(num(r[5]) > 1)) return;
+          found.push({ id:uid(),
+            date: /^\d{4}-\d{2}-\d{2}$/.test(String(r[0]||"")) ? r[0] : today(),
+            selection: String(r[1]||"").slice(0,70),
+            sport: SPORTS.indexOf(r[2]) >= 0 ? r[2] : "Other",
+            bookie: String(r[3]||"").slice(0,24),
+            stake: num(r[4]) || S.settings.unit,
+            odds: num(r[5]), fair: 0,
+            result: ALIAS[String(r[6]||"").toLowerCase()] || "pending" });
+          here++;
+        });
+        if (data.stop_reason === "max_tokens" && here) cut.push((f.name||"image "+(i+1))+" ("+here+" read)");
+        i++; next();
+      }).catch(function(){
+        U.err = "Couldn't reach the API. Check your connection and that the key is right.";
+        i++; next();
+      });
+    };
+    fr.readAsDataURL(f);
+  }
+  next();
+}
+
+function buildCsv(){
+  var head = "Date,Selection,Sport,Bookie,Stake,Odds,Fair,Result,P/L";
+  var rows = S.bets.slice().sort(function(a,b){ return a.date < b.date ? -1 : 1; }).map(function(b){
+    return [b.date, '"'+String(b.selection).replace(/"/g,"'")+'"', b.sport, b.bookie,
+      num(b.stake).toFixed(2), num(b.odds).toFixed(2), num(b.fair).toFixed(2), b.result, plOf(b).toFixed(2)].join(",");
+  });
+  U.csv = [head].concat(rows).join("\n");
+}
+
+/* ============================= events ============================== */
+document.addEventListener("click", function(e){
+  var t = e.target.closest("[data-act]");
+  if (!t) return;
+  var a = t.dataset.act;
+  if (a === "tab"){ U.tab = t.dataset.v; U.err = ""; }
+  else if (a === "range"){ U.range = t.dataset.v; }
+  else if (a === "newbet"){ S.bets.unshift(blank()); U.tab = "bets"; save(); }
+  else if (a === "drop"){
+    if (t.dataset.where === "draft") U.draft = U.draft.filter(function(b){ return b.id !== t.dataset.id; });
+    else { S.bets = S.bets.filter(function(b){ return b.id !== t.dataset.id; }); save(); }
+  }
+  else if (a === "stripdupes"){ U.draft = U.draft.filter(function(b){ return !b.dupe; }); }
+  else if (a === "savedraft"){
+    U.draft.forEach(function(b){ delete b.dupe; S.bets.push(b); });
+    U.draft = null; U.err = ""; U.tab = "dash"; save();
+  }
+  else if (a === "discard"){ U.draft = null; U.err = ""; }
+  else if (a === "togglepaste"){ U.pasteOpen = !U.pasteOpen; }
+  else if (a === "readpaste"){ readPaste(); return; }
+  else if (a === "csv"){ buildCsv(); }
+  else if (a === "download"){
+    var blob = new Blob([U.csv], { type:"text/csv" });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement("a");
+    link.href = url; link.download = "bet-ledger-"+today()+".csv";
+    document.body.appendChild(link); link.click(); document.body.removeChild(link);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+    return;
+  }
+  else if (a === "clear"){
+    if (!confirm("Delete every bet? This cannot be undone.")) return;
+    S.bets = []; save();
+  }
+  render();
+});
+
+document.addEventListener("input", function(e){
+  var el = e.target;
+  if (el.id === "paste"){ U.paste = el.value; return; }
+  if (el.id === "unit"){ S.settings.unit = num(el.value) || 1; save(); return; }
+  if (el.id === "apikey"){ S.settings.apiKey = el.value.trim(); save(); return; }
+  if (!el.dataset || !el.dataset.id) return;
+  var listName = el.dataset.where === "draft" ? U.draft : S.bets;
+  if (!listName) return;
+  for (var i = 0; i < listName.length; i++){
+    if (listName[i].id === el.dataset.id){ listName[i][el.dataset.k] = el.value; break; }
+  }
+  if (el.dataset.where !== "draft") save();
+});
+
+document.addEventListener("change", function(e){
+  var el = e.target;
+  if (el.id === "shots"){ readFiles(el.files); return; }
+  if (el.id === "sym"){ S.settings.sym = el.value; save(); render(); return; }
+  if (el.dataset && el.dataset.id && (el.tagName === "SELECT" || el.type === "date")) render();
+  else if (el.dataset && el.dataset.id) render();
+});
+
+load();
+render();
+</script>
+</body>
+</html>
